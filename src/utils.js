@@ -52,6 +52,9 @@ module.exports = {
 	buildChannelChoices() {
 		let self = this
 
+		// Keep the placeholder choices until the server has reported its channels
+		if (self.CHANNELS.length === 0) return
+
 		//build choices for channel selection
 		self.CHOICES_CHANNELS = []
 
@@ -124,7 +127,7 @@ module.exports = {
 			})
 			.catch((error) => {
 				console.error('Error:', error)
-				self.updateStatus(InstanceStatus.Error, 'Error Getting Channel Names.')
+				self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Channel Names.')
 				self.log('error', 'Error Getting Channel Names.')
 				self.stopPolling()
 				self.startReconnect()
@@ -149,7 +152,7 @@ module.exports = {
 			})
 			.catch((error) => {
 				console.error('Error:', error)
-				self.updateStatus(InstanceStatus.Error, 'Error Getting Active Channels')
+				self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Active Channels')
 				self.log('error', 'Error Getting Active Channels.')
 				self.stopPolling()
 				self.startReconnect()
@@ -185,7 +188,7 @@ module.exports = {
 				})
 				.catch((error) => {
 					console.error('Error:', error)
-					self.updateStatus(InstanceStatus.Error, 'Error Getting Channel Recording States')
+					self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Channel Recording States')
 					self.log('error', 'Error Getting Channel Recording States.')
 					self.stopPolling()
 					self.startReconnect()
@@ -222,7 +225,7 @@ module.exports = {
 				})
 				.catch((error) => {
 					console.error('Error:', error)
-					self.updateStatus(InstanceStatus.Error, 'Error Getting Channel Filename')
+					self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Channel Filename')
 					self.log('error', 'Error Getting Channel Filename.')
 					self.stopPolling()
 					self.startReconnect()
@@ -269,7 +272,7 @@ module.exports = {
 				})
 				.catch((error) => {
 					console.error('Error:', error)
-					self.updateStatus(InstanceStatus.Error, 'Error Getting Channel Capture Presets')
+					self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Channel Capture Presets')
 					self.log('error', 'Error Getting Channel Capture Presets.')
 					self.stopPolling()
 					self.startReconnect()
@@ -316,7 +319,7 @@ module.exports = {
 				})
 				.catch((error) => {
 					console.error('Error:', error)
-					self.updateStatus(InstanceStatus.Error, 'Error Getting Channel Destination Presets')
+					self.updateStatus(InstanceStatus.ConnectionFailure, 'Error Getting Channel Destination Presets')
 					self.log('error', 'Error Getting Channel Destination Presets.')
 					self.stopPolling()
 					self.startReconnect()
